@@ -71,7 +71,11 @@ int main() {
     }
     rand_mediu=(1.0/(N-1.0))*sum_rand(head);
     vlt=sqrt((1.0/(N-1.0))*volatility(rand_mediu,head));
+    //calculare sharpe
     S=(rand_mediu+Rf)/vlt;
-    printf("%.3lf randamentul mediu, %.3lf volatilitatea, %.3lf Sharpe ratio",rand_mediu,vlt,S);
+    //afisarea randamentului mediu,volatilitatii si a lui Sharpe
+    printf("%.3lf",((int)(rand_mediu*1000))*1.0/1000);
+    printf("\n%.3lf",((int)(vlt*1000))*1.0/1000);
+    printf("\n%.3lf",((int)(S*1000))*1.0/1000);
     return 0;
 }
