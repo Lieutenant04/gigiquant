@@ -32,7 +32,6 @@ Node* create_list(int N) {
     }
     return head;
 }
-
 //suma randamente
 double sum_rand(Node *head){
     
@@ -43,6 +42,18 @@ double sum_rand(Node *head){
         p=p->next;
     }
     return sum;
+}
+//miu e notat randamentul mediu in pdf
+//suma patrata a diferentelor dintre randament fiecaruie si cel mediu
+double volatility(double miu,Node *head){
+    Node *p=head->next;
+    double sum_dif=0.0;
+    while(p!=NULL){
+        sum_dif+=(p->randament-miu)*(p->randament-miu);
+        p=p->next;
+    }
+
+    return sum_dif;
 }
 
 
@@ -58,6 +69,9 @@ int main() {
         printf("nu s a facut lista");
         exit(1);
     }
-    
+    rand_mediu=(1.0/(N-1.0))*sum_rand(head);
+    vlt=sqrt((1.0/(N-1.0))*volatility(rand_mediu,head));
+    S=(rand_mediu+Rf)/vlt;
+    printf("%.3lf randamentul mediu, %.3lf volatilitatea, %.3lf Sharpe ratio",rand_mediu,vlt,S);
     return 0;
 }
