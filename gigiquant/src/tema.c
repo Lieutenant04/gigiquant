@@ -33,6 +33,17 @@ Node* create_list(int N) {
     return head;
 }
 
+//suma randamente
+double sum_rand(Node *head){
+    
+    Node *p=head->next;
+    double sum=0.0;
+    while(p!=NULL){
+        sum+=p->randament;
+        p=p->next;
+    }
+    return sum;
+}
 
 
 int main() {
