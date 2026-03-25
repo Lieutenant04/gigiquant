@@ -74,18 +74,27 @@ int main() {
     double vlt;//volatilitate
     double S;//Sharpe ratio
     Node *head = create_list(N);
+    
+    //daca nu se creaza lista se inchide programu
     if(head==NULL){
         printf("nu s a facut lista");
         exit(1);
     }
+
+    //calculare randament mediu
     rand_mediu=(1.0/(N-1.0))*sum_rand(head);
+
+    //calculare volatilitate
     vlt=sqrt((1.0/(N-1.0))*volatility(rand_mediu,head));
+
     //calculare sharpe
     S=(rand_mediu+Rf)/vlt;
+
     //afisarea randamentului mediu,volatilitatii si a lui Sharpe
     printf("%.3lf",((int)(rand_mediu*1000))*1.0/1000);
     printf("\n%.3lf",((int)(vlt*1000))*1.0/1000);
     printf("\n%.3lf",((int)(S*1000))*1.0/1000);
+
     free_list(head);
     return 0;
 }
