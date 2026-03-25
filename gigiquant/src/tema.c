@@ -56,6 +56,15 @@ double volatility(double miu,Node *head){
     return sum_dif;
 }
 
+void free_list(Node *head){
+    Node *curent=head;
+    Node *urmator;
+    while(curent!=NULL){
+        urmator=curent->next;
+        free(curent);
+        curent=urmator;
+    }
+}
 
 int main() {
     int N;
@@ -77,5 +86,6 @@ int main() {
     printf("%.3lf",((int)(rand_mediu*1000))*1.0/1000);
     printf("\n%.3lf",((int)(vlt*1000))*1.0/1000);
     printf("\n%.3lf",((int)(S*1000))*1.0/1000);
+    free_list(head);
     return 0;
 }
