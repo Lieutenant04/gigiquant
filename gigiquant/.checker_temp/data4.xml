@@ -12,8 +12,8 @@
   <line>Command: /home/a/pa-2026/tema/project-data/gigiquant/src/tema.exe /home/a/pa-2026/tema/project-data/gigiquant/in/data4.in /home/a/pa-2026/tema/project-data/gigiquant/out/data4.out</line>
 </preamble>
 
-<pid>4834</pid>
-<ppid>4821</ppid>
+<pid>15531</pid>
+<ppid>15514</ppid>
 <tool>memcheck</tool>
 
 <args>
@@ -32,39 +32,16 @@
 
 <status>
   <state>RUNNING</state>
-  <time>00:00:00:00.056 </time>
+  <time>00:00:00:00.072 </time>
 </status>
-
-<error>
-  <unique>0x0</unique>
-  <tid>1</tid>
-  <kind>UninitCondition</kind>
-  <what>Conditional jump or move depends on uninitialised value(s)</what>
-  <stack>
-    <frame>
-      <ip>0x10921C</ip>
-      <obj>/home/a/pa-2026/tema/project-data/gigiquant/src/tema.exe</obj>
-      <fn>create_list</fn>
-    </frame>
-    <frame>
-      <ip>0x10945C</ip>
-      <obj>/home/a/pa-2026/tema/project-data/gigiquant/src/tema.exe</obj>
-      <fn>main</fn>
-    </frame>
-  </stack>
-</error>
 
 
 <status>
   <state>FINISHED</state>
-  <time>00:00:00:00.708 </time>
+  <time>00:00:00:01.105 </time>
 </status>
 
 <errorcounts>
-  <pair>
-    <count>1</count>
-    <unique>0x0</unique>
-  </pair>
 </errorcounts>
 
 <suppcounts>
