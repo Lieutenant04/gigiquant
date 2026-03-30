@@ -4,7 +4,7 @@ int main(int argc,char *argv[]) {
     FILE* f=fopen(argv[1],"r");//in
     FILE* g=fopen(argv[2],"w");//out
 
-    int N;
+    int N=0;
     fscanf(f,"%d", &N);
     double Rf=0.0;
     double rand_mediu;
@@ -30,9 +30,9 @@ int main(int argc,char *argv[]) {
     S=(rand_mediu+Rf)/vlt;
 
     //afisarea randamentului mediu,volatilitatii si a lui Sharpe
-    fprintf(g,"%.3lf",((int)(rand_mediu*1000))*1.0/1000);
-    fprintf(g,"\n%.3lf",((int)(vlt*1000))*1.0/1000);
-    fprintf(g,"\n%.3lf",((int)(S*1000))*1.0/1000);
+    fprintf(g, "%.3lf\n", ((int)(rand_mediu * 1000)) / 1000.0);
+    fprintf(g, "%.3lf\n", ((int)(vlt * 1000)) / 1000.0);
+    fprintf(g, "%.3lf\n", ((int)(S * 1000)) / 1000.0);
 
     free_list(head);
     fclose(f);
