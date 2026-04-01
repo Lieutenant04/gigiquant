@@ -56,3 +56,21 @@ void free_list(Node *head){
         curent=urmator;
     }
 }
+
+int fileNumber(const char *fileName){
+    
+    const char *baza=strrchr(fileName,'/');
+
+    if(baza!=NULL){
+        baza++;
+    }
+        else{
+            baza=fileName;
+        }
+    const char *p = strstr(baza, "data");
+    if(p!=NULL){
+        p+=4;
+        return atoi(p);
+    }
+    return -1;
+}

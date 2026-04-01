@@ -1,9 +1,18 @@
 #include "tema.h"
 
 int main(int argc,char *argv[]) {
+    if (argc < 3) return 1;
     FILE* f=fopen(argv[1],"r");//in
     FILE* g=fopen(argv[2],"w");//out
+    if(f==NULL || g==NULL){
+        printf("Nu s au deschis fisierele");
+        exit(1);
+    }
+    int number=fileNumber(argv[1]);
 
+    //task1
+
+    if(number>=1 && number<=5){
     int N=0;
     fscanf(f,"%d", &N);
     double Rf=0.0;
@@ -11,7 +20,6 @@ int main(int argc,char *argv[]) {
     double vlt;//volatilitate
     double S;//Sharpe ratio
     Node *head = create_list(f,N);
-    
     //daca nu se creaza lista se inchide programu
     if(head==NULL){
         printf("nu s a facut lista");
@@ -35,7 +43,16 @@ int main(int argc,char *argv[]) {
     fprintf(g, "%.3lf\n", ((int)(S * 1000)) / 1000.0);
 
     free_list(head);
+
+    }
+
+    //task2
+    
+    else if(number>5 && number <=10){
+
+    }
     fclose(f);
     fclose(g);
     return 0;
+
 }
