@@ -1,0 +1,5 @@
+.checker_temp/
+*.out
+*.stdout
+*.stderr
+*.exe
