@@ -4,7 +4,7 @@ CPPFLAGS = $(addprefix -I,$(SOURCE_DIRS))
 LDFLAGS = -lm
 
 BIN=test
-PACKAGE = <numele_vostru>.zip
+PACKAGE = Mateescu_Alexandru_Octavian.zip
 
 BUILD_DIR = ./bin
 SOURCE_DIR = ./src
