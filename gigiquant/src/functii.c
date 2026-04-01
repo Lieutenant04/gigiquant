@@ -58,18 +58,21 @@ void free_list(Node *head){
 }
 
 int fileNumber(const char *fileName){
-    
+        //cauta ultimul caracter / 
     const char *baza=strrchr(fileName,'/');
 
-    if(baza!=NULL){
+    //il mutam cu unu la dreapta
+    if(baza!=NULL)
         baza++;
-    }
-        else{
+    //daca e fisier dataX.in din prima doar il copiem
+           else{
             baza=fileName;
         }
+    
     const char *p = strstr(baza, "data");
     if(p!=NULL){
         p+=4;
+        //schimba numerele din char in int si la prima intalnire cu o litera se opreste
         return atoi(p);
     }
     return -1;
