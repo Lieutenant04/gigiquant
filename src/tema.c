@@ -48,7 +48,19 @@ int main(int argc,char *argv[]) {
 
     //task2
     
-    else if(number>5 && number <=10){
+    else if(number>=6 && number <=10){
+
+    }
+
+    //task3
+    
+    else if(number>=11 && number <=15){
+
+    }
+
+    //task4
+    
+    else if(number>=16 && number <=20){
 
     }
     fclose(f);

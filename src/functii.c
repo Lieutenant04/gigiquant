@@ -1,5 +1,8 @@
 #include "tema.h"
 
+
+
+//==============TASK1==============
 Node* create_list(FILE *f,int N) {
     if(N<=0)return NULL;
 
@@ -57,6 +60,38 @@ void free_list(Node *head){
     }
 }
 
+
+//==============TASK2==============
+
+
+
+
+
+
+
+
+
+//==============TASK3==============
+
+
+
+
+
+
+
+
+
+
+//==============TASK4==============
+
+
+
+
+
+
+
+
+//UNIVERSAL
 int fileNumber(const char *fileName){
         //cauta ultimul caracter / 
     const char *baza=strrchr(fileName,'/');
