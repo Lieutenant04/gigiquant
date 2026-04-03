@@ -19,7 +19,7 @@ int main(int argc,char *argv[]) {
     double rand_mediu;
     double vlt;//volatilitate
     double S;//Sharpe ratio
-    Node *head = create_list(f,N);
+    LIST *head = create_list(f,N);
     //daca nu se creaza lista se inchide programu
     if(head==NULL){
         printf("nu s a facut lista");
@@ -49,7 +49,10 @@ int main(int argc,char *argv[]) {
     //task2
     
     else if(number>=6 && number <=10){
-
+        Stack market1, market2, market3;
+        market1 = NULL;
+        market2 = NULL;
+        market3 = NULL;
     }
 
     //task3

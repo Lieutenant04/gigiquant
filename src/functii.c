@@ -3,21 +3,21 @@
 
 
 //==============TASK1==============
-Node* create_list(FILE *f,int N) {
+LIST* create_list(FILE *f,int N) {
     if(N<=0)return NULL;
 
-    Node *head=(Node*)malloc(sizeof(Node));
+    LIST *head=(LIST*)malloc(sizeof(LIST));
     
     //primul termn fara randament
     fscanf(f,"%lf",&head->valoare);
     head->randament=0.0; 
     head->next=NULL;
     int i;
-    Node *curent=head;
+    LIST *curent=head;
 
     //restul
     for (i=1;i<N;i++) {
-        Node *nou=(Node*)malloc(sizeof(Node));
+        LIST *nou=(LIST*)malloc(sizeof(LIST));
         fscanf(f,"%lf",&nou->valoare);
         nou->randament=(nou->valoare - curent->valoare)/curent->valoare;
         nou->next=NULL;
@@ -27,9 +27,9 @@ Node* create_list(FILE *f,int N) {
     return head;
 }
 //suma randamente
-double sum_rand(Node *head){
+double sum_rand(LIST *head){
     
-    Node *p=head->next;
+    LIST *p=head->next;
     double sum=0.0;
     while(p!=NULL){
         sum+=p->randament;
@@ -39,8 +39,8 @@ double sum_rand(Node *head){
 }
 //miu e notat randamentul mediu in pdf
 //suma patrata a diferentelor dintre randament fiecaruie si cel mediu
-double volatility(double miu,Node *head){
-    Node *p=head->next;
+double volatility(double miu,LIST *head){
+    LIST *p=head->next;
     double sum_dif=0.0;
     while(p!=NULL){
         sum_dif+=(p->randament-miu)*(p->randament-miu);
@@ -50,9 +50,9 @@ double volatility(double miu,Node *head){
     return sum_dif;
 }
 
-void free_list(Node *head){
-    Node *curent=head;
-    Node *urmator;
+void free_list(LIST *head){
+    LIST *curent=head;
+    LIST *urmator;
     while(curent!=NULL){
         urmator=curent->next;
         free(curent);
@@ -62,7 +62,29 @@ void free_list(Node *head){
 
 
 //==============TASK2==============
+void push2(Stack *s,double val_new){
+    ARBI *new=(ARBI*)malloc(sizeof(ARBI));
+    new->val=val_new;
+    new->next=s->top;
+    s->top=new;
+}
 
+double pop2(Stack *s){
+    if(s->top==NULL)return -1.0;
+
+    ARBI* up=s->top;
+    double val_ext= up->val;
+
+    s->top=s->top->next;
+
+    free(up);
+
+    return val_ext;
+}
+
+int isEmpty(Stack *s){
+    return (s->top==NULL) ? 1 : 0;
+}
 
 
 

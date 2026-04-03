@@ -5,20 +5,33 @@
 #include <math.h>
 #include <ctype.h>//pt isdigit
 #include <string.h>
-struct LIST {
+
+//task1
+typedef struct LIST {
     double valoare;
     double randament;
     struct LIST *next;
-};
+}LIST;
 
-typedef struct LIST Node;
+LIST* create_list(FILE *f,int N);
+double sum_rand(LIST *head);
+double volatility(double miu,LIST *head);
+void free_list(LIST *head);
 
-Node* create_list(FILE *f,int N);
+//task2
+typedef struct ARBI{
+    double val;
+    struct ARBI *next;
+}ARBI;
 
-double sum_rand(Node *head);
+typedef struct{
+    ARBI *top;
+}Stack;
 
-double volatility(double miu,Node *head);
+void push2(Stack *s,double val_new);
+double pop2(Stack *s);
+int isEmpty(Stack *s);
 
-void free_list(Node *head);
 
+//UNIVERSAL
 int  fileNumber(const char *fileName);
