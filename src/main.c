@@ -50,9 +50,38 @@ int main(int argc,char *argv[]) {
     
     else if(number>=6 && number <=10){
         Stack market1, market2, market3;
-        market1 = NULL;
-        market2 = NULL;
-        market3 = NULL;
+        market1.top = NULL;
+        market2.top = NULL;
+        market3.top = NULL;
+        char city1[50],city2[50],city3[50];
+        double cost=0.0;
+        int days1=0,days2=0,days3=0;
+        int min_days=0;
+        //creating the stacks
+        fscanf(f,"%[^\n]",city1);
+        while(fscanf(f,"%lf",&cost)==1){
+            push2(&market1,cost);
+            days1++;
+        }
+        fscanf(f,"%[^\n]",city2);
+        while(fscanf(f,"%lf",&cost)==1){
+            push2(&market2,cost);
+            days2++;
+        }
+        fscanf(f,"%[^\n]",city3);
+        while(fscanf(f,"%lf",&cost)==1){
+            push2(&market3,cost);
+            days3++;
+        }
+        min_days=find_min_day(days1,days2,days3);
+
+
+
+
+
+    free_stack(&market1);
+    free_stack(&market2);
+    free_stack(&market3);
     }
 
     //task3

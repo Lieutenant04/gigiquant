@@ -31,7 +31,8 @@ typedef struct{
 void push2(Stack *s,double val_new);
 double pop2(Stack *s);
 int isEmpty(Stack *s);
-
+int find_min_day(int a,int b,int c);
+void free_stack(Stack *s);
 
 //UNIVERSAL
 int  fileNumber(const char *fileName);

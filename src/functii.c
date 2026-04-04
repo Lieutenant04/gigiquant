@@ -86,6 +86,17 @@ int isEmpty(Stack *s){
     return (s->top==NULL) ? 1 : 0;
 }
 
+int find_min_day(int a, int b, int c) {
+    int min = a;
+    if (b < min) min = b;
+    if (c < min) min = c;
+    return min;
+}
+
+void free_stack(Stack *s){
+    while(!isEmpty(s))
+        pop2(s);
+}
 
 
 

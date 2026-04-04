@@ -12,8 +12,8 @@
   <line>Command: /home/a/pa-2026/tema/project-data/gigiquant/src/tema.exe /home/a/pa-2026/tema/project-data/gigiquant/in/data9.in /home/a/pa-2026/tema/project-data/gigiquant/out/data9.out</line>
 </preamble>
 
-<pid>7205</pid>
-<ppid>7176</ppid>
+<pid>764509</pid>
+<ppid>764492</ppid>
 <tool>memcheck</tool>
 
 <args>
@@ -32,13 +32,13 @@
 
 <status>
   <state>RUNNING</state>
-  <time>00:00:00:00.121 </time>
+  <time>00:00:00:00.079 </time>
 </status>
 
 
 <status>
   <state>FINISHED</state>
-  <time>00:00:00:01.431 </time>
+  <time>00:00:00:00.983 </time>
 </status>
 
 <errorcounts>
