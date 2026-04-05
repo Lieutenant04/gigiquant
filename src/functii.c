@@ -1,6 +1,5 @@
-#include "tema.h"
-
-
+#include "task1.h"
+#include "task2.h"
 
 //==============TASK1==============
 LIST* create_list(FILE *f,int N) {
@@ -82,7 +81,7 @@ double pop2(Stack *s){
     return val_ext;
 }
 
-int isEmpty(Stack *s){
+int isEmpty(const Stack *s){
     return (s->top==NULL) ? 1 : 0;
 }
 
@@ -98,6 +97,18 @@ void free_stack(Stack *s){
         pop2(s);
 }
 
+int build_stack(FILE *f,Stack *s,char *city_name){
+    double cost=0.0;
+    int days=0;
+    if(fscanf(f,"%49[^\n]",city_name)!=1)
+        return 0;
+
+    while(fscanf(f,"%lf",&cost)==1){
+        push2(s,cost);
+        days++;
+    }
+    return days;
+}
 
 
 

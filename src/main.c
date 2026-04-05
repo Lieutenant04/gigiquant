@@ -1,4 +1,5 @@
-#include "tema.h"
+#include "task1.h"
+#include "task2.h"
 
 int main(int argc,char *argv[]) {
     if (argc < 3) return 1;
@@ -54,27 +55,17 @@ int main(int argc,char *argv[]) {
         market2.top = NULL;
         market3.top = NULL;
         char city1[50],city2[50],city3[50];
-        double cost=0.0;
         int days1=0,days2=0,days3=0;
         int min_days=0;
-        //creating the stacks
-        fscanf(f,"%[^\n]",city1);
-        while(fscanf(f,"%lf",&cost)==1){
-            push2(&market1,cost);
-            days1++;
-        }
-        fscanf(f,"%[^\n]",city2);
-        while(fscanf(f,"%lf",&cost)==1){
-            push2(&market2,cost);
-            days2++;
-        }
-        fscanf(f,"%[^\n]",city3);
-        while(fscanf(f,"%lf",&cost)==1){
-            push2(&market3,cost);
-            days3++;
-        }
-        min_days=find_min_day(days1,days2,days3);
 
+        //creating the stacks
+        days1 = build_stack(f, &market1, city1);
+        days2 = build_stack(f, &market2, city2);
+        days3 = build_stack(f, &market3, city3);
+
+        min_days=find_min_day(days1,days2,days3);
+        //functie pentru verificare arbitraj
+        
 
 
 
