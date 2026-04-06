@@ -100,7 +100,7 @@ void free_stack(Stack *s){
 int build_stack(FILE *f,Stack *s,char *city_name){
     double cost=0.0;
     int days=0;
-    if(fscanf(f,"%49[^\n]",city_name)!=1)
+    if(fscanf(f," %49[^\r\n]",city_name)!=1)
         return 0;
 
     while(fscanf(f,"%lf",&cost)==1){
@@ -110,6 +110,23 @@ int build_stack(FILE *f,Stack *s,char *city_name){
     return days;
 }
 
+void extraction_arbi(Stack *s1,Stack *s2,Stack *s3,int current_day,FILE *g,char *city1,char *city2,char *city3){
+    int zi=1;
+
+    while(!isEmpty(s1) && !isEmpty(s2) && !isEmpty(s3)){
+        double p1= pop2(s1);
+        double p2= pop2(s2);
+        double p3= pop2(s3);
+
+        if(p1==p2 && p3!=p1)
+            fprintf(g,"ziua %d - %.2lf - %s\n",zi,fabs(p1-p3),city3);
+        if(p1==p3 && p2!=p1)
+            fprintf(g,"ziua %d - %.2lf - %s\n",zi,fabs(p1-p2),city2);
+        if(p3==p2 && p1!=p2)
+            fprintf(g,"ziua %d - %.2lf - %s\n",zi,fabs(p2-p1),city1);
+        zi++;
+    }
+}
 
 
 

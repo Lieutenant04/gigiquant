@@ -65,7 +65,7 @@ int main(int argc,char *argv[]) {
 
         min_days=find_min_day(days1,days2,days3);
         //functie pentru verificare arbitraj
-        
+        extraction_arbi(&market1, &market2, &market3, min_days, g, city1, city2, city3);
 
 
 
