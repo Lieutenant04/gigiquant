@@ -19,5 +19,5 @@ int isEmpty(const Stack *s);
 int find_min_day(int a,int b,int c);
 void free_stack(Stack *s);
 int build_stack(FILE *f,Stack *s,char *city_name);
-void extraction_arbi(Stack *s1,Stack *s2,Stack *s3,int current_day,FILE *g,char *city1,char *city2,char *city3);
+void extraction_arbi(Stack *s1,Stack *s2,Stack *s3,int current_day,FILE *g,const char *city1,const char *city2,const char *city3);
     //poate sa fac niste vectori prin malloc
