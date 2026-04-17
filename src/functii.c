@@ -1,5 +1,6 @@
 #include "task1.h"
 #include "task2.h"
+#include "task3.h"
 
 //==============TASK1==============
 LIST* create_list(FILE *f,int N) {

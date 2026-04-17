@@ -78,7 +78,29 @@ int main(int argc,char *argv[]) {
     //task3
     
     else if(number>=11 && number <=15){
+        char buffer[1024];
+        char names[10][MAX_SYM];
+        int num_stocks = 0;
 
+        if(fgets(buffer,sizeof(buffer),f)!=NULL){
+            char *aux=strtok(buffer,",\r\n");
+            while(names[num_stocks],aux){
+            num_stocks++;
+            aux=strtok(NULL, ",\r\n");
+        }
+    }
+
+    double prev_prices[10]={0};
+    if(fgets(buffer,sizeof(buffer),f)!=NULL){
+        char *aux=strtok(buffer, ",\r\n");
+        int index=0;
+        while(aux!=NULL && index<10){
+            prev_prices[index]=atof(aux);
+            index++;
+            aux=strtok(NULL,",\r\n");
+        }
+    }
+    
     }
 
     //task4
