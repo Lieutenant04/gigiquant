@@ -1,5 +1,6 @@
 #include "task1.h"
 #include "task2.h"
+#include "task3.h"
 
 int main(int argc,char *argv[]) {
     if (argc < 3) return 1;
@@ -84,10 +85,11 @@ int main(int argc,char *argv[]) {
 
         if(fgets(buffer,sizeof(buffer),f)!=NULL){
             char *aux=strtok(buffer,",\r\n");
-            while(names[num_stocks],aux){
-            num_stocks++;
-            aux=strtok(NULL, ",\r\n");
-        }
+            while(aux != NULL && num_stocks <10){
+                strcpy(names[num_stocks], aux);
+                num_stocks++;
+                aux = strtok(NULL,",\r\n");
+            }
     }
 
     double prev_prices[10]={0};
@@ -99,6 +101,12 @@ int main(int argc,char *argv[]) {
             index++;
             aux=strtok(NULL,",\r\n");
         }
+    }
+
+    int *paths[10]={NULL};
+    int days=0;
+    while(fgets(buffer,sizeof(buffer),f)!=NULL){
+        
     }
     
     }

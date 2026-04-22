@@ -134,15 +134,59 @@ void extraction_arbi(Stack *s1,Stack *s2,Stack *s3,int current_day,FILE *g,const
 
 
 //==============TASK3==============
+TreeNode* create_tree_node(){
+    TreeNode* node=(TreeNode*)malloc(sizeof(TreeNode));
+    node->stocks=NULL;
+    node->left=NULL;
+    node->right=NULL;
+    return node;
+}
+
+void add_to_stock_list(TreeNode* node,char* name,int id){
+    StockList* new_stock=(StockList*)malloc(sizeof(StockList));
+    strcpy(new_stock->symbol,name);
+    new_stock->id=id;
+
+    new_stock->next=node->stocks;
+    node->stocks=new_stock;
+}
+
+void insert_stock(TreeNode* root,char* name,int id,int* path,int path_len){
+    TreeNode* current=root;
+    for(int i=0;i<path_len;i++){
+        if(path[i]==0){
+            if(current->left==NULL)current->left=create_tree_node();
+            current=current->left;
+        }else{
+            if(current->right==NULL)current->right=create_tree_node();
+            current=current->right;
+        }
+    }
+    add_to_stock_list(current,name,id);
+}
+
+void find_mirrors(TreeNode* root,char* name,int id,int* path,int path_len,FILE* g){
+    
+}
 
 
 
 
+void free_tree(TreeNode* root){
+    if(root==NULL)return;
 
+    free_tree(root->left);
+    free_tree(root->right);
 
+    StockList* current=root->stocks;
+    while(current!=NULL){
+        StockList* temp=current;
+        current=current->next;
+        free(temp);
+    }
 
-
-
+    free(root);
+}
 
 //==============TASK4==============
 
