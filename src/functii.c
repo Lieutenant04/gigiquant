@@ -147,8 +147,17 @@ void add_to_stock_list(TreeNode* node,char* name,int id){
     strcpy(new_stock->symbol,name);
     new_stock->id=id;
 
-    new_stock->next=node->stocks;
-    node->stocks=new_stock;
+    new_stock->next=NULL;
+    if(node->stocks==NULL)
+        node->stocks=new_stock;
+    
+        else{
+            StockList* current=node->stocks;
+            while(current->next!=NULL){
+                current=current->next;
+            }
+            current->next=new_stock;
+        }
 }
 
 void insert_stock(TreeNode* root,char* name,int id,int* path,int path_len){
@@ -166,7 +175,25 @@ void insert_stock(TreeNode* root,char* name,int id,int* path,int path_len){
 }
 
 void find_mirrors(TreeNode* root,char* name,int id,int* path,int path_len,FILE* g){
-    
+    TreeNode* current=root;
+
+    for(int i=0;i<path_len;i++){
+        int opp=(path[i]==0) ? 1 : 0;
+
+        if(opp==0)current=current->left;
+            else current=current->right;
+
+        if(current==NULL)return;
+    }
+
+    StockList* s=current->stocks;
+    while(s!=NULL){
+        //pentru a evita sa apara de 2 ori,doar ca pe invers
+        if(id<s->id){
+            fprintf(g,"%s-%s\n",name,s->symbol);
+        }
+        s=s->next;
+    }
 }
 
 
