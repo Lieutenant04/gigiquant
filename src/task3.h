@@ -18,7 +18,7 @@ typedef struct TreeNode {
 } TreeNode;
 
 TreeNode* create_tree_node();
-void add_to_stock_list(TreeNode* node, char* name, int id);
-void insert_stock(TreeNode* root, char* name, int id, int* path, int path_len);
-void find_mirrors(TreeNode* root, char* name, int id, int* path, int path_len, FILE* g);
+void add_to_stock_list(TreeNode* node,const char* name, int id);
+void insert_stock(TreeNode* root,const char* name, int id,const int* path, int path_len);
+void find_mirrors(TreeNode* root,const char* name, int id,const int* path, int path_len, FILE* g,int* is_first);
 void free_tree(TreeNode* root);

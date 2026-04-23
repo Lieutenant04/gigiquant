@@ -142,7 +142,7 @@ TreeNode* create_tree_node(){
     return node;
 }
 
-void add_to_stock_list(TreeNode* node,char* name,int id){
+void add_to_stock_list(TreeNode* node,const char* name,int id){
     StockList* new_stock=(StockList*)malloc(sizeof(StockList));
     strcpy(new_stock->symbol,name);
     new_stock->id=id;
@@ -160,7 +160,7 @@ void add_to_stock_list(TreeNode* node,char* name,int id){
         }
 }
 
-void insert_stock(TreeNode* root,char* name,int id,int* path,int path_len){
+void insert_stock(TreeNode* root,const char* name,int id,const int* path,int path_len){
     TreeNode* current=root;
     for(int i=0;i<path_len;i++){
         if(path[i]==0){
@@ -174,7 +174,7 @@ void insert_stock(TreeNode* root,char* name,int id,int* path,int path_len){
     add_to_stock_list(current,name,id);
 }
 
-void find_mirrors(TreeNode* root,char* name,int id,int* path,int path_len,FILE* g){
+void find_mirrors(TreeNode* root,const char* name,int id,const int* path,int path_len,FILE* g,int* is_first){
     TreeNode* current=root;
 
     for(int i=0;i<path_len;i++){
@@ -190,7 +190,11 @@ void find_mirrors(TreeNode* root,char* name,int id,int* path,int path_len,FILE* 
     while(s!=NULL){
         //pentru a evita sa apara de 2 ori,doar ca pe invers
         if(id<s->id){
-            fprintf(g,"%s-%s\n",name,s->symbol);
+            if (*is_first==1) {
+                fprintf(g,"%s-%s",name,s->symbol);
+                *is_first = 0;
+            }
+            else fprintf(g,"\n%s-%s",name,s->symbol);
         }
         s=s->next;
     }

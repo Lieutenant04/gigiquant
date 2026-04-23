@@ -114,7 +114,7 @@ int main(int argc,char *argv[]) {
             double current_price=atof(token);
 
             paths[index]=(int*)realloc(paths[index],(days+1)*sizeof(int));
-            paths[index][days]=(current_price > prev_prices[index])? 1 : 0;
+            paths[index][days]=(current_price >= prev_prices[index])? 1 : 0;
             prev_prices[index]=current_price;
 
             index++;
@@ -127,8 +127,9 @@ int main(int argc,char *argv[]) {
     for(int i=0;i<10;i++)
         insert_stock(root,names[i],i,paths[i],days);
     //extragem oglinditele
+    int is_first = 1;
     for(int i=0;i<10;i++)
-        find_mirrors(root,names[i],i,paths[i],days,g);
+        find_mirrors(root,names[i],i,paths[i],days,g,&is_first);
 
     //curatam memoria
     for(int i=0;i<10;i++){
