@@ -221,7 +221,27 @@ void free_tree(TreeNode* root){
 
 //==============TASK4==============
 
+int cmmdc(int a,int b){
+    if(a<0)a=-a;
+    if(b<0)b=-b;
+    while(b!=0){
+        int r=a%b;
+        a=b;
+        b=r;
+    }
+    return a;
+}
 
+Frac simplify(Frac f){
+    if(f.num==0){
+        f.den=0;
+        return f;
+    }
+    int div= cmmdc(f.num,f.den);
+    f.num/=div;
+    f.den/=div;
+    return f;
+}
 
 
 
