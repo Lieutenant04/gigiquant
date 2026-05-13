@@ -1,7 +1,7 @@
 #include "task1.h"
 #include "task2.h"
 #include "task3.h"
-
+#include "task4.h"
 //==============TASK1==============
 LIST* create_list(FILE *f,int N) {
     if(N<=0)return NULL;
@@ -243,6 +243,73 @@ Frac simplify(Frac f){
     return f;
 }
 
+Frac multFrac(Frac f1,Frac f2){
+    Frac res;
+    res.num=f1.num*f2.num;
+    res.den=f1.den*f2.den;
+    return simplify(res);
+}
+
+Frac sumFrac(Frac f1,Frac f2){
+    Frac res;
+    if(f1.num==0)return f2;
+    if(f2.num==0)return f1;
+
+    res.num=f1.num*f2.den + f2.num*f1.den;
+    res.den=f1.den*f2.den;
+    return simplify(res);
+}
+
+void printFrac(FILE* g,Frac f,int* is_first){
+    if(*is_first==0){
+        fprintf(g,"\n");
+    }
+    *is_first=0;
+
+    if(f.num==0){
+        fprintf(g,"0");
+    }
+        else if(f.num==f.den){
+            fprintf(g,"1");
+        }
+    else{
+        fprintf(g,"%d/%d",f.num,f.den);
+    }
+}
+
+int get_state_index(int state_val,int *states,int *num_states){
+    for(int i=0;i<*num_states;i++)
+        if(states[i]==state_val)return i;
+    states[*num_states]=state_val;
+    (*num_states)++;
+    return (*num_states)-1;
+}
+
+void task4(FILE *f,FILE *g){
+    int N,K;
+    double delta,p_start,p_target;
+
+    fscanf(f,"%d",&N);
+    fscanf(f,"%lf",&delta);
+    fscanf(f,"%d",&K);
+    fscanf(f,"%lf",&p_start);
+    fscanf(f,"%lf",&p_target);
+
+    int start_state_val=(int)(p_start/delta);
+    int target_state_val=(int)(p_target/delta);
+
+    int states[200];
+    int num_states=0;
+
+    int price_states[200];
+
+    for(int i=0;i<N;i++){
+        double price;
+        fscanf(f,"%lf",&price);
+        int state_val=(int)(price/delta);
+        price_states[i]=get_state_index(state_val,states,&num_states);
+    }
+}
 
 
 
