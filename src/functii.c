@@ -288,26 +288,85 @@ int get_state_index(int state_val,int *states,int *num_states){
 void task4(FILE *f,FILE *g){
     int N,K;
     double delta,p_start,p_target;
-
+    int i,j;
     fscanf(f,"%d",&N);
     fscanf(f,"%lf",&delta);
     fscanf(f,"%d",&K);
     fscanf(f,"%lf",&p_start);
     fscanf(f,"%lf",&p_target);
-
+    //defining start and target states
     int start_state_val=(int)(p_start/delta);
     int target_state_val=(int)(p_target/delta);
 
-    int states[200];
+    int states[200];//unieuq ID vector
     int num_states=0;
 
     int price_states[200];
 
-    for(int i=0;i<N;i++){
+    //processing prices and generate states
+    for(i=0;i<N;i++){
         double price;
         fscanf(f,"%lf",&price);
         int state_val=(int)(price/delta);
         price_states[i]=get_state_index(state_val,states,&num_states);
+    }
+    //identify what internal index Start and Target got
+    int start_idx=get_state_index(start_state_val,states,&num_states);
+    int target_idx=get_state_index(target_state_val,states,&num_states);
+    //Build the transition matrix
+    int count[200][200]={0};
+    int total_out[200]={0};
+
+    for(i=0;i<N-1;i++){
+        int from=price_states[i];
+        int to=price_states[i+1];
+        count[from][to]++;
+        total_out[from]++;
+    }
+
+    //Modify in Probability Matrix(Fractions)
+    Frac T[200][200];
+    for(i=0;i<num_states;i++){
+        for(j=0;j<num_states;j++){
+            if(count[i][j]>0){
+                T[i][j].num=count[i][j];
+                T[i][j].den=total_out[i];
+                T[i][j]=simplify(T[i][j]);
+            }else
+                T[i][j]=(Frac){0,1};
+        }
+    }
+    Frac current_prob[200];
+    Frac next_prob[200];
+
+    for(i=0;i<num_states;i++)
+        current_prob[i]=(Frac){0,1};
+    current_prob[start_idx]=(Frac){1,1};
+
+    int is_first=1;
+
+    //day 1
+    printFrac(g,current_prob[target_idx],&is_first);
+    //rest of the days
+    int day;
+    for(day=1;day<K;day++){
+        for(i=0;i<num_states;i++)
+            next_prob[i]=(Frac){0,1};
+
+        for(i=0;i<num_states;i++){
+            if(current_prob[i].num>0){
+                for(j=0;j<num_states;j++){
+                    if(T[i][j].num>0){
+                        Frac additional=multFrac(current_prob[i],T[i][j]);
+                        next_prob[j]=sumFrac(next_prob[j],additional);
+                    }
+                }
+            }
+        }
+        for(i=0;i<num_states;i++)
+            current_prob[i]=next_prob[i];
+
+    printFrac(g,current_prob[target_idx],&is_first);
     }
 }
 
