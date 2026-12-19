@@ -1,6 +1,6 @@
 # GigiQuant
 
-Temă la **Programarea Algoritmilor (PA)**, 2026: o mică bibliotecă de analiză financiară scrisă în C, construită pe structurile de date clasice: liste înlănțuite, stive, arbori binari și matrice de fracții.
+O mică bibliotecă de analiză financiară scrisă în C, construită pe structurile de date clasice: liste înlănțuite, stive, arbori binari și matrice de fracții.
 
 Programul primește un fișier de intrare și unul de ieșire. Numărul din numele fișierului de intrare (`dataX.in`) decide ce task se rulează.
 
@@ -37,7 +37,7 @@ gcc -Wall -std=c11 -Isrc src/*.c -o src/tema.exe -lm
 diff out/data1.out ref/data1.ref
 ```
 
-Checker-ul oficial al temei nu este inclus în repo. Dacă îl ai, pune binarul `checker` în rădăcina proiectului și rulează `./checker`. Acesta citește `config.json` și `tests.json` și verifică și memoria cu valgrind.
+Checker-ul nu este inclus în repo. Dacă îl ai, pune binarul `checker` în rădăcina proiectului și rulează `./checker`. Acesta citește `config.json` și `tests.json` și verifică și memoria cu valgrind.
 
 ## Autor
 
