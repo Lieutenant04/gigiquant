@@ -1,5 +1,23 @@
+# Fisiere generate de checker
 .checker_temp/
+checker_log.txt
+out/
+forward/
 *.out
 *.stdout
 *.stderr
+
+# Checker-ul (binar oferit de echipa PA)
+checker
+
+# Build
+bin/
+*.o
 *.exe
+test
+
+# Arhiva pentru upload
+*.zip
+
+# Metadate Windows (WSL)
+*:Zone.Identifier
